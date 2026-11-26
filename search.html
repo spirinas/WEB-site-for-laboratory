@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paw of Hope — Пошук тваринок</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">
+        <img src="images/logo.svg" alt="Paw of Hope">
+    </a>
+
+    <nav class="nav">
+        <a href="index.html">Головна</a>
+        <a href="search.html">Знайти тваринку</a>
+        <a href="about.html">Про нас</a>
+    </nav>
+
+    <a href="cabinet.html" class="header__button">Кабінет</a>
+</header>
+
+<main class="search-page">
+    <aside class="filters">
+        <h1>Фільтри для пошуку</h1>
+
+        <form>
+            <select>
+                <option>Вид тваринки</option>
+                <option>Кіт</option>
+                <option>Собака</option>
+            </select>
+
+            <select>
+                <option>Область</option>
+                <option>Київська</option>
+                <option>Львівська</option>
+                <option>Одеська</option>
+            </select>
+
+            <select>
+                <option>Стать</option>
+                <option>Самець</option>
+                <option>Самка</option>
+            </select>
+
+            <select>
+                <option>Вік</option>
+                <option>До 1 року</option>
+                <option>1–3 роки</option>
+                <option>Старше 3 років</option>
+            </select>
+
+            <select>
+                <option>Особливий</option>
+                <option>Так</option>
+                <option>Ні</option>
+            </select>
+
+            <select>
+                <option>Чи стерилізований(-на)</option>
+                <option>Так</option>
+                <option>Ні</option>
+            </select>
+
+            <select>
+                <option>Заклади</option>
+                <option>Притулок 1</option>
+                <option>Притулок 2</option>
+            </select>
+        </form>
+    </aside>
+
+    <section class="search-content">
+        <h1>248 улюбленців шукають домівку</h1>
+        <p class="search-content__subtitle">
+            Достатньо ввести ключові слова або обрати потрібні фільтри
+        </p>
+
+        <form class="search-form">
+            <input type="search" placeholder="Шукайте тут">
+            <button type="button" aria-label="Пошук">⌕</button>
+        </form>
+
+        <div class="animal-grid">
+            <article class="animal-card">
+                <img src="images/cat.png" alt="Кіт Ізя">
+                <div>
+                    <h2>Ізя</h2>
+                    <p>дівчинка, 1 рік</p>
+                </div>
+            </article>
+
+            <article class="animal-card">
+                <img src="images/cat.png" alt="Кіт Ізя">
+                <div>
+                    <h2>Ізя</h2>
+                    <p>дівчинка, 1 рік</p>
+                </div>
+            </article>
+
+            <article class="animal-card">
+                <img src="images/cat.png" alt="Кіт Ізя">
+                <div>
+                    <h2>Ізя</h2>
+                    <p>дівчинка, 1 рік</p>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>
