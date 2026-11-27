@@ -4,22 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Paw of Hope — Головна</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
-
-<header class="header">
-    <a href="index.html" class="logo">
-        <img src="images/logo.svg" alt="Paw of Hope">
-    </a>
-
-    <nav class="nav">
-        <a href="index.html">Головна</a>
-        <a href="search.html">Знайти тваринку</a>
-        <a href="about.html">Про нас</a>
+<header class="header header--home">
+    <a href="index.html" class="logo"><img src="images/logo.svg" alt="Paw of Hope"></a>
+    <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="main-nav" aria-label="Головна навігація">
+        <ul>
+            <li><a href="#news">Новини</a></li>
+            <li><a href="cabinet.html">Пошук організації</a></li>
+            <li><a href="search.html">Знайти тваринку</a></li>
+            <li><a href="cabinet.html#application">Створити оголошення</a></li>
+            <li><a href="about.html">Про нас</a></li>
+        </ul>
     </nav>
-
-    <a href="cabinet.html" class="header__button">Кабінет</a>
+    <div class="header__actions">
+        <a href="cabinet.html#login" class="header__button">Увійти</a>
+        <a href="cabinet.html#application" class="header__button">Зареєструватися</a>
+    </div>
 </header>
 
 <main>
@@ -28,129 +37,101 @@
             <h1>Допоможи знайти <span>дім</span> тваринкам</h1>
             <a href="search.html" class="button">Шукати тваринку</a>
         </div>
-
         <img src="images/hero.png" alt="Людина обіймає собаку" class="hero__image">
     </section>
 
-    <section class="statistics container">
-        <div class="stat-card">
-            <div class="stat-card__icon">🐾</div>
+    <section class="statistics container" aria-label="Наші результати">
+        <article class="stat-card">
+            <div class="stat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M18 28c-5-1-8-7-6-11 2-4 7-3 9 1l2 7M29 22c-4-3-4-10 0-12 4-2 8 3 8 8v5M42 25c-1-5 3-10 7-8 4 2 3 8-1 12M13 34c-4 1-6 6-4 10 2 5 8 4 11 2 4-3 7-4 12-4s9 1 12 4c4 2 10 3 12-2 2-4 0-9-4-10-7-3-11-7-19-7s-13 4-20 7z"/></g></svg>
+            </div>
             <h2>12 254</h2>
             <p>Тваринок знайшли свій дім</p>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-card__icon">💵</div>
+        </article>
+        <article class="stat-card">
+            <div class="stat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M8 18h48v29H8zM14 18c0 5-2 7-6 7M50 18c0 5 2 7 6 7M14 47c0-5-2-7-6-7M50 47c0-5 2-7 6-7"/><circle cx="32" cy="32.5" r="8"/><path d="M15 9l8 4M41 51l8 4"/></g></svg>
+            </div>
             <h2>125 987$</h2>
             <p>Зібрано на пожертву тваринам</p>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-card__icon">♡</div>
+        </article>
+        <article class="stat-card">
+            <div class="stat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 26L32 9l25 17M14 23v32h36V23M32 43s-12-7-12-15c0-7 9-10 12-2 4-8 12-5 12 2 0 8-12 15-12 15z"/></g></svg>
+            </div>
             <h2>48</h2>
             <p>Притулків співпрацюють з нами</p>
-        </div>
+        </article>
     </section>
 
     <section class="shelters container">
         <h2 class="section-title">Найбільші притулки</h2>
-
         <div class="shelter-feature">
             <div class="shelter-feature__content">
                 <h3>Назва притулку</h3>
-                <p>
-                    Давно встановлено, що читач відповідальніше читає
-                    читабельний вміст сторінки, дивлячись на її макет.
-                    Сенс використання Lorem Ipsum полягає в тому,
-                    що він має більш-менш нормальний розподіл літер.
-                </p>
-
+                <p>Давно встановлено, що читач відповідальніше читає читабельний вміст сторінки, дивлячись на її макет. Сенс використання Lorem Ipsum полягає в тому, що він має більш-менш нормальний розподіл літер, на відміну від використання.</p>
                 <div class="shelter-feature__info">
                     <span>Тип закладу: притулок</span>
                     <span>Кількість тваринок: 24</span>
                 </div>
-
                 <div class="shelter-feature__buttons">
                     <a href="cabinet.html" class="button button--small">Докладніше</a>
                     <a href="cabinet.html" class="button button--small">Підтримати</a>
                 </div>
             </div>
-
             <img src="images/shelter-animals.png" alt="Тварини притулку">
         </div>
     </section>
 
-    <section class="news container">
+    <section class="news container" id="news">
         <h2 class="section-title">Новини</h2>
-
         <div class="news-grid">
             <article class="news-card">
                 <h3>Кіт, ти маму мав</h3>
                 <img src="images/news-1.png" alt="Кіт">
-                <span>02.02.2024</span>
+                <time datetime="2024-02-02">02.02.2024</time>
                 <p>Студенти групи П13-12 вирішили створити новий сайт для кафедри програмного забезпечення.</p>
                 <a href="about.html">Дізнатися більше →</a>
             </article>
-
             <article class="news-card">
                 <h3>Кіт Васьок гадає на картах Таро</h3>
                 <img src="images/news-2.png" alt="Кіт на картках">
-                <span>30 листопада, 2023</span>
+                <time datetime="2023-11-30">30 листопада, 2023</time>
                 <p>Студенти групи П13-12 вирішили створити новий сайт для кафедри програмного забезпечення.</p>
                 <a href="about.html">Дізнатися більше →</a>
             </article>
-
             <article class="news-card">
                 <h3>Виставка людей. Запрошуємо тварин</h3>
                 <img src="images/news-3.png" alt="Собака та кіт">
-                <span>2 лютого, 2024</span>
+                <time datetime="2024-02-02">2 лютого, 2024</time>
                 <p>Студенти групи П13-12 вирішили створити новий сайт для кафедри програмного забезпечення.</p>
                 <a href="about.html">Дізнатися більше →</a>
             </article>
         </div>
     </section>
 
-    <section class="help container">
+    <section class="help container" id="help">
         <h2 class="section-title">Допомогти тваринкам</h2>
-
         <div class="help-card">
             <h3>Долучайтесь до доброї справи!</h3>
             <img src="images/help.png" alt="Допомога тваринам">
             <p>Ваша допомога має значення.</p>
             <p>Кожен внесок — це крок до теплішого й безпечнішого світу для тих, хто не може подбати про себе сам.</p>
-
-            <form class="donation-form">
-                <input type="number" placeholder="Сума внеску">
-                <button type="button" class="button button--orange">Відправити</button>
+            <form class="donation-form" action="#" method="post" data-demo-form>
+                <label class="visually-hidden" for="donation-amount">Сума внеску</label>
+                <input id="donation-amount" name="amount" type="number" min="1" placeholder="Сума внеску" required>
+                <button type="submit" class="button button--orange">Відправити</button>
+                <p class="form-message" data-form-message aria-live="polite"></p>
             </form>
         </div>
     </section>
 </main>
 
 <footer class="footer">
-    <div>
-        <h4>Navigation</h4>
-        <a href="index.html">Головна</a>
-        <a href="search.html">Знайти тваринку</a>
-    </div>
-
-    <div>
-        <h4>Copyright</h4>
-        <p>Privacy</p>
-        <p>All rights reserved</p>
-    </div>
-
-    <div>
-        <h4>Слідкуйте за нами</h4>
-        <p>Facebook · Instagram · YouTube</p>
-    </div>
-
-    <div>
-        <h4>Контакт</h4>
-        <p>Пані Олена</p>
-        <p>+380 (67) 843 2730</p>
-    </div>
+    <div><h4>Navigation</h4><a href="#help">Допомогти</a><a href="#news">Блог</a></div>
+    <div><h4>Copyright</h4><p>Privacy</p><p>All rights reserved</p></div>
+    <div><h4>Слідкуйте за нами</h4><p>Facebook · Instagram · YouTube</p></div>
+    <div><h4>Контакт</h4><p>Пані Олена</p><p>+380 (67) 843 2730</p></div>
 </footer>
-
 </body>
 </html>
