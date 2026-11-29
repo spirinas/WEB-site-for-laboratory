@@ -11,18 +11,24 @@
     <script src="js/main.js" defer></script>
 </head>
 <body>
-<header class="header header--inner">
+<header class="header header--home">
     <a href="index.html" class="logo"><img src="images/logo.svg" alt="Paw of Hope"></a>
-    <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+    <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+    </button>
     <nav class="nav" id="main-nav" aria-label="Головна навігація">
         <ul>
-            <li><a href="index.html#help">Допомогти</a></li>
-            <li><a href="index.html#news">Блог</a></li>
-            <li><a href="index.html#news">Новини</a></li>
+            <li><a href="#news">Новини</a></li>
+            <li><a href="cabinet.html">Пошук організації</a></li>
             <li><a href="search.html">Знайти тваринку</a></li>
+            <li><a href="cabinet.html#application">Створити оголошення</a></li>
+            <li><a href="about.html">Про нас</a></li>
         </ul>
     </nav>
-    <div class="header__actions"><a href="cabinet.html#login" class="header__button">Увійти</a><a href="cabinet.html#application" class="header__button">Зареєструватися</a></div>
+    <div class="header__actions">
+        <a href="cabinet.html#login" class="header__button">Увійти</a>
+        <a href="cabinet.html#application" class="header__button">Зареєструватися</a>
+    </div>
 </header>
 
 <main>
