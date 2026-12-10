@@ -6,9 +6,12 @@
     <title>Paw of Hope — Головна</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/lab.css">
     <script src="js/main.js" defer></script>
+    <script src="js/app.js" defer></script>
 </head>
 <body>
 <header class="header header--home">
@@ -18,17 +21,14 @@
     </button>
     <nav class="nav" id="main-nav" aria-label="Головна навігація">
         <ul>
-            <li><a href="#news">Новини</a></li>
+            <li><a href="index.html#news">Новини</a></li>
             <li><a href="cabinet.html">Пошук організації</a></li>
             <li><a href="search.html">Знайти тваринку</a></li>
-            <li><a href="cabinet.html#application">Створити оголошення</a></li>
-            <li><a href="about.html">Про нас</a></li>
+            <li><a href="shop.html">Товари для притулку</a></li>
+            <li><a href="about.html">Про нас</a></li><li><a href="about.html#feedback">Зворотний зв’язок</a></li>
         </ul>
     </nav>
-    <div class="header__actions">
-        <a href="cabinet.html#login" class="header__button">Увійти</a>
-        <a href="cabinet.html#application" class="header__button">Зареєструватися</a>
-    </div>
+    <div class="header__actions"><a href="account.html" class="header__button account-link">Увійти</a><a href="shop.html?cart=1" class="header__button">Кошик</a></div>
 </header>
 
 <main>
@@ -43,21 +43,20 @@
     <section class="statistics container" aria-label="Наші результати">
         <article class="stat-card">
             <div class="stat-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M18 28c-5-1-8-7-6-11 2-4 7-3 9 1l2 7M29 22c-4-3-4-10 0-12 4-2 8 3 8 8v5M42 25c-1-5 3-10 7-8 4 2 3 8-1 12M13 34c-4 1-6 6-4 10 2 5 8 4 11 2 4-3 7-4 12-4s9 1 12 4c4 2 10 3 12-2 2-4 0-9-4-10-7-3-11-7-19-7s-13 4-20 7z"/></g></svg>
-            </div>
+                <img src="images/paw.svg" alt="Лапка"></div>
             <h2>12 254</h2>
             <p>Тваринок знайшли свій дім</p>
         </article>
         <article class="stat-card">
             <div class="stat-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M8 18h48v29H8zM14 18c0 5-2 7-6 7M50 18c0 5 2 7 6 7M14 47c0-5-2-7-6-7M50 47c0-5 2-7 6-7"/><circle cx="32" cy="32.5" r="8"/><path d="M15 9l8 4M41 51l8 4"/></g></svg>
+                <img src="images/money.svg" alt="Гроші">
             </div>
             <h2>125 987$</h2>
             <p>Зібрано на пожертву тваринам</p>
         </article>
         <article class="stat-card">
             <div class="stat-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 26L32 9l25 17M14 23v32h36V23M32 43s-12-7-12-15c0-7 9-10 12-2 4-8 12-5 12 2 0 8-12 15-12 15z"/></g></svg>
+                <img src="images/house.svg" alt="Домик">
             </div>
             <h2>48</h2>
             <p>Притулків співпрацюють з нами</p>
@@ -117,20 +116,31 @@
             <img src="images/help.png" alt="Допомога тваринам">
             <p>Ваша допомога має значення.</p>
             <p>Кожен внесок — це крок до теплішого й безпечнішого світу для тих, хто не може подбати про себе сам.</p>
-            <form class="donation-form" action="#" method="post" data-demo-form>
-                <label class="visually-hidden" for="donation-amount">Сума внеску</label>
-                <input id="donation-amount" name="amount" type="number" min="1" placeholder="Сума внеску" required>
-                <button type="submit" class="button button--orange">Відправити</button>
-                <p class="form-message" data-form-message aria-live="polite"></p>
-            </form>
+            <a class="button button--orange" href="shop.html">Обрати товари для притулку</a>
         </div>
     </section>
 </main>
 
 <footer class="footer">
-    <div><h4>Navigation</h4><a href="#help">Допомогти</a><a href="#news">Блог</a></div>
-    <div><h4>Copyright</h4><p>Privacy</p><p>All rights reserved</p></div>
-    <div><h4>Слідкуйте за нами</h4><p>Facebook · Instagram · YouTube</p></div>
+    <div><h4>Navigation</h4><p>Допомогти</p><p>Блог</p></div>
+    <div><h4>Copyright</h4><a class="privacy" href="privacy.html" target="_blank">Політика конфіденційності</a><p>All rights reserved</p></div>
+    <div class="social-links">
+    <h4>Слідкуйте за нами</h4>
+    <div class="social-links-icons">
+        <a href="#" class="social-link" aria-label="Facebook">
+            <i class="fa-brands fa-square-facebook"></i>
+        </a>
+        <a href="#" class="social-link" aria-label="Google Plus">
+            <i class="fa-brands fa-google-plus-g"></i>
+        </a>
+        <a href="#" class="social-link" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="#" class="social-link" aria-label="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+        </a>
+    </div>
+</div>
     <div><h4>Контакт</h4><p>Пані Олена</p><p>+380 (67) 843 2730</p></div>
 </footer>
 </body>

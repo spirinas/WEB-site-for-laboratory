@@ -8,21 +8,31 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/lab.css">
     <script src="js/main.js" defer></script>
+    <script src="js/app.js" defer></script>
 </head>
 <body>
-<header class="header header--inner">
+<header class="header header--home">
     <a href="index.html" class="logo"><img src="images/logo.svg" alt="Paw of Hope"></a>
-    <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+    <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+    </button>
     <nav class="nav" id="main-nav" aria-label="Головна навігація">
-        <ul><li><a href="index.html#help">Допомогти</a></li><li><a href="index.html#news">Блог</a></li><li><a href="index.html#news">Новини</a></li><li><a href="search.html">Знайти тваринку</a></li></ul>
+        <ul>
+            <li><a href="index.html#news">Новини</a></li>
+            <li><a href="cabinet.html">Пошук організації</a></li>
+            <li><a href="search.html">Знайти тваринку</a></li>
+            <li><a href="shop.html">Товари для притулку</a></li>
+            <li><a href="about.html">Про нас</a></li><li><a href="about.html#feedback">Зворотний зв’язок</a></li>
+        </ul>
     </nav>
-    <div class="header__actions"><a href="#login" class="header__button">Увійти</a><a href="#application" class="header__button">Зареєструватися</a></div>
+    <div class="header__actions"><a href="account.html" class="header__button account-link">Увійти</a><a href="shop.html?cart=1" class="header__button">Кошик</a></div>
 </header>
 
 <main class="cabinet-page">
     <section class="cabinet-content">
-        <div class="cabinet-actions"><a href="search.html" class="button">Список тварин</a><a href="#application" class="button button--outline">Подати заявку</a></div>
+        <div class="cabinet-actions"><a href="search.html" class="button">Список тварин</a><a href="about.html#feedback" class="button button--outline">Подати заявку</a></div>
         <div class="cabinet-animals">
             <article class="cabinet-animal"><img src="images/cat.png" alt="Кіт Ізя"><div><h2>Ізя</h2><p>дівчинка, 1 рік</p><p>Короткий опис тваринки</p></div></article>
             <article class="cabinet-animal"><div class="animal-placeholder"></div><div><h2>Ім’я</h2><p>стать, вік</p><p>Короткий опис тваринки</p></div></article>
@@ -43,28 +53,8 @@
     </aside>
 </main>
 
-<section class="account-forms container" aria-label="Форми облікового запису">
-    <form class="account-form" id="login" action="#" method="post" data-demo-form>
-        <h2>Увійти</h2>
-        <div class="field"><label for="login-email">Email *</label><input id="login-email" name="email" type="email" autocomplete="username" required></div>
-        <div class="field"><label for="login-password">Пароль *</label><input id="login-password" name="password" type="password" autocomplete="current-password" required></div>
-        <label class="checkbox-field"><input type="checkbox" name="remember"><span>Запам’ятати мене</span></label>
-        <button class="button" type="submit">Увійти</button>
-        <p class="form-message" data-form-message aria-live="polite"></p>
-    </form>
 
-    <form class="account-form" id="application" action="#" method="post" data-demo-form data-password-form>
-        <h2>Реєстрація</h2>
-        <div class="field"><label for="reg-name">Ім’я користувача *</label><input id="reg-name" name="username" type="text" minlength="3" required></div>
-        <div class="field"><label for="reg-email">Email *</label><input id="reg-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="reg-password">Пароль *</label><input id="reg-password" name="password" type="password" minlength="8" autocomplete="new-password" required></div>
-        <div class="field"><label for="reg-confirm">Підтвердження пароля *</label><input id="reg-confirm" name="password_confirm" type="password" minlength="8" required></div>
-        <label class="checkbox-field"><input type="checkbox" name="terms" required><span>Погоджуюся з умовами та обробкою даних *</span></label>
-        <button class="button" type="submit">Зареєструватися</button>
-        <p class="form-message" data-form-message aria-live="polite"></p>
-    </form>
-</section>
 
-<footer class="footer"><div><h4>Navigation</h4><a href="index.html">Головна</a><a href="search.html">Знайти тваринку</a></div><div><h4>Copyright</h4><p>Privacy</p><p>All rights reserved</p></div><div><h4>Слідкуйте за нами</h4><p>Facebook · Instagram · YouTube</p></div><div><h4>Контакт</h4><p>Пані Олена</p><p>+380 (67) 843 2730</p></div></footer>
+<footer class="footer"><div><h4>Navigation</h4><a href="index.html">Головна</a><a href="search.html">Знайти тваринку</a></div><div><h4>Copyright</h4><a class="privacy" href="privacy.html" target="_blank">Політика конфіденційності</a><p>All rights reserved</p></div><div><h4>Слідкуйте за нами</h4><p>Facebook · Instagram · YouTube</p></div><div><h4>Контакт</h4><p>Пані Олена</p><p>+380 (67) 843 2730</p></div></footer>
 </body>
 </html>

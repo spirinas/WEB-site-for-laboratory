@@ -8,21 +8,26 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/lab.css">
     <script src="js/main.js" defer></script>
+    <script src="js/app.js" defer></script>
 </head>
 <body>
-<header class="header header--inner">
+<header class="header header--home">
     <a href="index.html" class="logo"><img src="images/logo.svg" alt="Paw of Hope"></a>
-    <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+    <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+    </button>
     <nav class="nav" id="main-nav" aria-label="Головна навігація">
         <ul>
-            <li><a href="index.html#help">Допомогти</a></li>
-            <li><a href="index.html#news">Блог</a></li>
             <li><a href="index.html#news">Новини</a></li>
+            <li><a href="cabinet.html">Пошук організації</a></li>
             <li><a href="search.html">Знайти тваринку</a></li>
+            <li><a href="shop.html">Товари для притулку</a></li>
+            <li><a href="about.html">Про нас</a></li><li><a href="about.html#feedback">Зворотний зв’язок</a></li>
         </ul>
     </nav>
-    <div class="header__actions"><a href="cabinet.html#login" class="header__button">Увійти</a><a href="cabinet.html#application" class="header__button">Зареєструватися</a></div>
+    <div class="header__actions"><a href="account.html" class="header__button account-link">Увійти</a><a href="shop.html?cart=1" class="header__button">Кошик</a></div>
 </header>
 
 <main>
@@ -85,12 +90,12 @@
             </section>
         </div>
 
-        <form class="contact-form" id="feedback" action="#" method="post" data-demo-form>
+        <form class="contact-form" id="feedback" action="#" method="post" data-action="feedback">
             <h2>Напишіть нам</h2>
             <div class="field"><label for="contact-name">Ваше ім’я *</label><input id="contact-name" name="name" type="text" required></div>
             <div class="field"><label for="contact-email">Email *</label><input id="contact-email" name="email" type="email" autocomplete="email" required></div>
             <div class="field"><label for="contact-subject">Тема звернення *</label><select id="contact-subject" name="subject" required><option value="">Оберіть тему</option><option>Усиновлення тваринки</option><option>Волонтерство</option><option>Допомога притулку</option></select></div>
-            <div class="field"><label for="contact-message">Повідомлення *</label><textarea id="contact-message" name="message" rows="5" required></textarea></div>
+            <div class="field"><label for="contact-message">Повідомлення *</label><textarea id="contact-message" name="message" rows="5" minlength="5" maxlength="2000" required></textarea></div>
             <label class="checkbox-field"><input type="checkbox" name="privacy" required><span>Погоджуюся на обробку персональних даних *</span></label>
             <button class="button" type="submit">Надіслати</button>
             <p class="form-message" data-form-message aria-live="polite"></p>
@@ -100,7 +105,7 @@
 
 <footer class="footer">
     <div><h4>Navigation</h4><a href="index.html">Головна</a><a href="search.html">Знайти тваринку</a></div>
-    <div><h4>Copyright</h4><p>Privacy</p><p>All rights reserved</p></div>
+    <div><h4>Copyright</h4><a class="privacy" href="privacy.html" target="_blank">Політика конфіденційності</a><p>All rights reserved</p></div>
     <div><h4>Слідкуйте за нами</h4><p>Facebook · Instagram · YouTube</p></div>
     <div><h4>Контакт</h4><p>Пані Олена</p><p>+380 (67) 843 2730</p></div>
 </footer>
