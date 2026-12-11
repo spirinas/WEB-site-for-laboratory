@@ -1,64 +1,35 @@
-const { DatabaseSync } = require('node:sqlite')
-const { mkdirSync } = require('node:fs')
+const { Pool } = require('pg')
+const fs = require('node:fs')
 const path = require('node:path')
 
-const folder = process.env.PAW_DATA || path.join(__dirname, 'data')
-mkdirSync(folder, { recursive: true })
-const db = new DatabaseSync(path.join(folder, 'shelter.sqlite'))
-db.exec(`
-  PRAGMA foreign_keys = ON;
-  CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE NOT NULL,
-    created_at TEXT DEFAULT CURRENT_TIMESTAMP, password_hash TEXT NOT NULL, role TEXT DEFAULT 'user', last_login TEXT, active INTEGER DEFAULT 1
-  );
-  CREATE TABLE IF NOT EXISTS sessions (
-    token TEXT PRIMARY KEY, user_id INTEGER REFERENCES users, expires INTEGER, viewed TEXT DEFAULT '[]', searches TEXT DEFAULT '[]'
-  );
-  CREATE TABLE IF NOT EXISTS categories (
-    id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL, alias TEXT UNIQUE NOT NULL
-  );
-  CREATE TABLE IF NOT EXISTS products (
-    id INTEGER PRIMARY KEY, name TEXT NOT NULL, description TEXT, price INTEGER CHECK(price > 0),
-    category_id INTEGER REFERENCES categories, manufacturer_id INTEGER, alias TEXT, short_description TEXT,
-    image TEXT, meta_keywords TEXT, meta_description TEXT, meta_title TEXT,
-    available INTEGER GENERATED ALWAYS AS (active=1 AND stock>0) VIRTUAL,
-    stock INTEGER CHECK(stock >= 0), active INTEGER DEFAULT 1
-  );
-  CREATE TABLE IF NOT EXISTS product_properties (
-    id INTEGER PRIMARY KEY, product_id INTEGER REFERENCES products ON DELETE CASCADE,
-    property_name TEXT, property_value TEXT, property_price INTEGER DEFAULT 0
-  );
-  CREATE TABLE IF NOT EXISTS product_images (
-    id INTEGER PRIMARY KEY, product_id INTEGER REFERENCES products ON DELETE CASCADE, image TEXT, title TEXT
-  );
-  CREATE TABLE IF NOT EXISTS cart (
-    user_id INTEGER REFERENCES users, product_id INTEGER REFERENCES products,
-    quantity INTEGER CHECK(quantity > 0), PRIMARY KEY(user_id, product_id)
-  );
-  CREATE TABLE IF NOT EXISTS orders (
-    id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users, total INTEGER, created_at TEXT DEFAULT CURRENT_TIMESTAMP
-  );
-  CREATE TABLE IF NOT EXISTS order_items (
-    order_id INTEGER REFERENCES orders, product_id INTEGER REFERENCES products, name TEXT, quantity INTEGER, price INTEGER
-  );
-  CREATE TABLE IF NOT EXISTS feedback (
-    id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users, product_id INTEGER REFERENCES products,
-    name TEXT, email TEXT, subject TEXT, message TEXT, rating INTEGER CHECK(rating BETWEEN 1 AND 5), status TEXT DEFAULT 'new', created_at TEXT DEFAULT CURRENT_TIMESTAMP
-  );
-  CREATE TABLE IF NOT EXISTS user_actions (
-    id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users, action TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP
-  );
-`)
-if (!db.prepare('SELECT id FROM products LIMIT 1').get()) {
-  db.exec("INSERT INTO categories(name,alias) VALUES ('Õàð÷óâàííÿ','food'),('Ïðèëàääÿ','supplies')")
-  const add = db.prepare('INSERT INTO products(name, description, price, stock) VALUES (?,?,?,?)')
-  add.run('ÐšÐ¾Ñ€Ð¼ Ð´Ð»Ñ ÐºÐ¾Ñ‚Ñ–Ð²', 'ÐŸÐ°ÐºÑƒÐ½Ð¾Ðº ÑÑƒÑ…Ð¾Ð³Ð¾ ÐºÐ¾Ñ€Ð¼Ñƒ, 1 ÐºÐ³.', 160, 5)
-  add.run('ÐœÐ¸ÑÐºÐ°', 'ÐœÐµÑ‚Ð°Ð»ÐµÐ²Ð° Ð¼Ð¸ÑÐºÐ° Ð´Ð»Ñ Ð²Ð¾Ð´Ð¸ Ñ‚Ð° ÐºÐ¾Ñ€Ð¼Ñƒ.', 95, 8)
-  add.run('ÐŸÐ»ÐµÐ´', 'Ðœâ€™ÑÐºÐ¸Ð¹ Ð¿Ð»ÐµÐ´ Ð´Ð»Ñ Ñ‚Ð²Ð°Ñ€Ð¸Ð½ Ð¿Ñ€Ð¸Ñ‚ÑƒÐ»ÐºÑƒ.', 240, 3)
-  db.exec(`
-    UPDATE products SET category_id=CASE WHEN id=1 THEN 1 ELSE 2 END;
-    INSERT INTO product_properties(product_id,property_name,property_value) VALUES
-      (1,'Âàãà','1 êã'),(2,'Ìàòåð³àë','Ìåòàë'),(3,'Ïðèçíà÷åííÿ','Äëÿ â³äïî÷èíêó');
-  `)
+const pool = new Pool({
+  host: process.env.PGHOST || '127.0.0.1',
+  port: Number(process.env.PGPORT || 5432),
+  user: process.env.PGUSER || 'postgres',
+  database: process.env.PGDATABASE || 'paw_of_hope',
+  connectionTimeoutMillis: 5000
+})
+
+async function transaction(task) {
+  const client = await pool.connect()
+  try {
+    await client.query('BEGIN')
+    const result = await task(client)
+    await client.query('COMMIT')
+    return result
+  } catch (error) {
+    await client.query('ROLLBACK')
+    throw error
+  } finally {
+    client.release()
+  }
 }
-module.exports = db
+
+async function init() {
+  await transaction(async client => {
+    await client.query('SELECT pg_advisory_xact_lock(8403167)')
+    await client.query(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'))
+  })
+}
+
+module.exports = { pool, init, transaction }
